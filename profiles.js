@@ -136,6 +136,61 @@
     "goat to go, my pasture is calling", "you had me at 'hay'", "*chews on your message*",
     "k but what's your stance on fences", "i love u. also i ate your shoe. both can be true."];
 
+
+  // ---------- Barnyard mode (crude, goat-on-goat) ----------
+  const X = {
+    FIRST: ["Horny Steve", "Big Billy", "Thicc Nanny", "Musky Mike", "Sir Humps-a-Lot", "Dirty Debbie",
+      "Rutger", "Randy", "Lady Udderly", "Buck Naked", "Shaggy Shirley", "Brenda Bends", "Goatse (don't google it)",
+      "Stinky Pete", "Chad Thundergoat", "Trash Panda (not a panda)", "Daddy Gruff", "Butt Muncher", "Hot Gary"],
+    LAST: ["McRutt", "Longhorn", "von Musk", "Big Horn", "Thrustwell", "Hornsworth", "Hungry-Hooves", "the Unneutered", "Dumptruck"],
+    JOBS: ["Professional rut participant", "OnlyGoats creator (feet pics: 4 hooves)", "Full-time horny (it's in the name)",
+      "Stud for hire, reasonable rates", "Poops in perfect pellets, open to sponsorships", "Musk sommelier (my own)",
+      "Licensed hoof masseuse", "Fainting goat. I faint at the sight of a hot nanny", "Unemployed. Ate my résumé. And yours."],
+    BIOS: [
+      "Fun fact: billy goats pee on their own faces to attract mates. I'm not saying it works. I'm saying I'm single.",
+      "6 inches of horn and I know how to use it. Headbutting. I meant headbutting.",
+      "Not here for a long time, just a good time. Average goat lifespan is 15 years, so let's go.",
+      "I smell like a musk-soaked gym sock in August. The ladies call it 'confidence'.",
+      "Will rut on the first date. Will rut on the fence. Will rut on your car. I don't care whose car it is.",
+      "I've got four stomachs and I'm still hungry for you. Also for that tire.",
+      "Looking for a nanny who likes it rough. On the horns. Get your mind out of the barn.",
+      "14 kids with 9 different nannies. Child support paid entirely in hay. No regrets.",
+      "I poop roughly 600 tiny pellets a day and I'm proud of every single one.",
+      "Swipe right if you like a little beard on your goat. I've got the goatee. It's in the name, sweetheart.",
+      "My ex called me 'a total animal'. Correct. Next.",
+      "I'm DTB: Down To Browse. Your garden, your hedge, your dignity.",
+      "My mom said I'm too horny to date. I said Mom, that's just my skull.",
+      "Fully loaded and unneutered. The farmer's working on that. Swipe fast.",
+      "I bleat loud. You'll know when I'm happy. So will the neighbors. And the FAA.",
+    ],
+    WILD_BIOS: ["I bang heads on a cliff face for the honor of mating. What have YOU done for love?",
+      "Rutting season is November. It's always November in my heart.",
+      "Climbed 3,000 meters to find love. Found a rock. Humped it. Still looking."],
+    PROMPTS: [
+      ["My biggest turn-on", ["A nanny who's not afraid to eat a whole Christmas tree in front of me.", "Musk. Mine. Specifically on my face.", "When you chew your cud and maintain eye contact.", "A strong, sturdy fence post. You know why."]],
+      ["My worst date ever", ["She fainted. Then I fainted. Then the farmer found us both stiff in the field. Awkward.", "Pooped mid-headbutt. Lost the fight AND the girl.", "Got stuck in the fence trying to look cool. Was there for 6 hours. Butt out, head in."]],
+      ["Biggest red flag about me", ["I will eat your underwear off the clothesline.", "My musk can be smelled from the next county.", "I've been banned from 3 petting zoos for 'indecent bleating'."]],
+      ["I'm weirdly attracted to", ["Goats with big, beautiful horizontal pupils. Looking deep into those rectangles 😩", "A nanny with a full udder of confidence.", "Anyone who can belch on command. Ruminants only."]],
+      ["Pillow talk", ["BAAAAAH. *chews*. BAAAAAAH.", "You up? I'm up. I'm always up. I sleep 5 hours a day.", "*farts* That's just my four stomachs saying they love you."]],
+      ["Dealbreaker", ["Neutered.", "Doesn't know what a rut is.", "Hates the smell of urine-soaked beard. Grow up."]],
+    ],
+    INTERESTS: ["🍆 Eating Eggplants (innocently)", "💩 Pellet Art", "😈 Rutting", "👃 Musk", "🍑 Headbutting Butts",
+      "🌭 Stealing Hot Dogs", "💨 Burping", "🩲 Eating Underwear", "🔞 Bleating Loudly at 3 AM", "🍺 Drinking Your Beer"],
+    LOOKING: ["A good rut, no strings", "Nanny with benefits", "Somebody to bleat with", "Netflix and graze", "A one-night stand (on a car roof)"],
+    RED: ["Pees on own face (romantically)", "Smells like a porta-potty at a chili cook-off", "Has 37 kids, knows 2 of them",
+      "Humps the feed bucket when nervous", "Headbutted a priest", "Burps directly into your mouth"],
+    GREEN: ["Doesn't pee on own face on the first date", "Fertile AF", "Shares the good salt lick", "Only farts outdoors",
+      "Big beard energy", "Brings own hay to the date"],
+    OPENERS: ["Are those horns or are you just happy to see me?", "U up? I'm in rut. Wanna headbutt?",
+      "I just peed on my face for you. Your move.", "Nice rack 😏 (the horns)", "DTB? Down To Browse?",
+      "Is it hot in here or is it just rutting season?", "Wanna come back to my pasture and see my pellet collection?",
+      "I'd let you eat my hay. All of it. That's goat for 'I love you'."],
+    REPLIES: ["damn ok 😳", "*peed on face* sorry that's a reflex", "omg ur so dirty, I love it", "BAAAH (sexy)",
+      "my musk glands are activated rn", "*sends pic of a fence post* 😏", "lmao ur such a billy", "brb pooping. this will take 4 seconds",
+      "stop i'm literally fainting", "is that a carrot in ur pocket", "I farted but it was a cute one", "rutting season is so hard rn 😩",
+      "shut up and headbutt me", "my place has a salt lick 👀", "damn, u got me chewing my cud over here"],
+  };
+
   const WILD = /ibex|markhor|tur\b|bezoar|mountain goat|kri-kri|wild goat/i;
 
   function seedFrom(goat) {
@@ -143,38 +198,49 @@
     return m ? +m[1] : goat.o;
   }
 
-  function makeProfile(goat) {
+  // In Barnyard mode, roughly half the lines come from the crude lists.
+  const mix = (r, spicy, clean, dirty) => (spicy && r() < 0.6 ? pick(r, dirty) : pick(r, clean));
+
+  function makeProfile(goat, spicy) {
     const r = mulberry32(seedFrom(goat));
     const wild = WILD.test(goat.sp);
-    const last = pick(r, LAST);
-    const name = pick(r, FIRST) + (last ? " " + last : "");
+    const last = mix(r, spicy, LAST, X.LAST.concat(["", ""]));
+    const name = mix(r, spicy, FIRST, X.FIRST) + (last ? " " + last : "");
     const age = between(r, 1, wild ? 16 : 13);
-    const prompts = pickN(r, PROMPTS, 2).map(([q, as]) => ({ q, a: pick(r, as) }));
+    const promptPool = spicy ? X.PROMPTS.concat(pickN(r, PROMPTS, 2)) : PROMPTS;
+    const prompts = pickN(r, promptPool, 2).map(([q, as]) => ({ q, a: pick(r, as) }));
+    const wildJobs = ["Professional cliff dweller", "Avalanche consultant", "Mountain influencer", "Rock collector (I lick them)", ...JOBS.slice(0, 4)];
+    const interests = spicy
+      ? pickN(r, X.INTERESTS, 2).concat(pickN(r, INTERESTS, between(r, 1, 3)))
+      : pickN(r, INTERESTS, between(r, 3, 5));
     return {
       name,
       age,
       humanAge: age * 6 + between(r, 0, 5),
       wild,
       species: goat.sp,
-      job: wild ? pick(r, ["Professional cliff dweller", "Avalanche consultant", "Mountain influencer", "Rock collector (I lick them)", ...JOBS.slice(0, 4)]) : pick(r, JOBS),
+      job: mix(r, spicy, wild ? wildJobs : JOBS, X.JOBS),
       edu: pick(r, EDU),
       distance: pick(r, wild ? WILD_DISTANCE : DISTANCE)(r),
-      bio: wild && r() < 0.7 ? pick(r, WILD_BIOS) : pick(r, BIOS),
+      bio: wild && r() < 0.7 ? mix(r, spicy, WILD_BIOS, X.WILD_BIOS) : mix(r, spicy, BIOS, X.BIOS),
       prompts,
-      interests: pickN(r, INTERESTS, between(r, 3, 5)),
-      looking: pick(r, LOOKING),
-      red: pick(r, RED_FLAGS),
-      green: pick(r, GREEN_FLAGS),
+      interests: spicy ? pickN(r, interests, interests.length) : interests,
+      looking: mix(r, spicy, LOOKING, X.LOOKING),
+      red: mix(r, spicy, RED_FLAGS, X.RED),
+      green: mix(r, spicy, GREEN_FLAGS, X.GREEN),
       height: wild ? "Varies with altitude" : `${between(r, 20, 34)}" at the shoulder`,
       zodiac: r() < 0.85 ? "Capricorn (obviously)" : "Aries (identity crisis)",
       verified: r() < 0.3,
       pickiness: 0.25 + r() * 0.5, // chance this goat likes you back
-      opener: pick(r, OPENERS),
+      opener: mix(r, spicy, OPENERS, X.OPENERS),
     };
   }
 
   window.GoatProfiles = {
     make: makeProfile,
-    reply: () => REPLIES[Math.floor(Math.random() * REPLIES.length)],
+    reply: (spicy) => {
+      const pool = spicy && Math.random() < 0.6 ? X.REPLIES : REPLIES;
+      return pool[Math.floor(Math.random() * pool.length)];
+    },
   };
 })();

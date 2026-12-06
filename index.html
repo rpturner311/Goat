@@ -10,7 +10,10 @@
 </head>
 <body>
   <header class="topbar">
-    <button class="icon-btn" id="statsBtn" aria-label="Your stats">📊</button>
+    <div class="btn-group">
+      <button class="icon-btn" id="statsBtn" aria-label="Your stats">📊</button>
+      <button class="icon-btn spicy-btn" id="spicyBtn" aria-pressed="true" title="Barnyard mode (crude humor)">🌶️</button>
+    </div>
     <h1 class="logo"><span class="logo-goat">🐐</span>kidder</h1>
     <button class="icon-btn" id="matchesBtn" aria-label="Matches">💬<span class="badge" id="matchBadge" hidden>0</span></button>
   </header>
@@ -45,7 +48,7 @@
       <h2 class="match-title">You've Goat<br>a Match!</h2>
       <p class="match-sub" id="matchSub"></p>
       <div class="match-pics">
-        <div class="match-pic you">🧑‍🌾</div>
+        <div class="match-pic you">🐐<small>you</small></div>
         <div class="match-heart">💚</div>
         <img class="match-pic" id="matchPic" alt="">
       </div>

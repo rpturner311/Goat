@@ -5,6 +5,7 @@ Tinder, but for goats. Swipe right to *baa-yes*, left to *nay*, up to **Super Bl
 - **5,000 real goat photos** (domestic goats, ibex, markhor, tur, mountain goats), pulled from iNaturalist under Creative Commons licenses.
 - **A profile for every goat**: name, age (plus human years), job, education, bio, dating prompts, interests, red and green flags. The same goat always gets the same profile.
 - **Matches**: a right swipe may match (a Super Bleat always does), with a confetti screen and a chat where the goat answers. It's not great at conversation.
+- **🌶️ Barnyard mode** (on by default): crude goat-on-goat humor in names, bios, prompts, openers, chat and stats. Tap the pepper for the clean version; the choice is saved.
 - Undo, stats with a verdict on your taste in goats, milestone jokes, and progress saved in your browser.
 
 ## Run it

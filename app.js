@@ -13,13 +13,15 @@
   const obsUrl = (g) => `https://www.inaturalist.org/observations/${g.o}`;
   const profileCache = new Map();
   const profile = (idx) => {
-    if (!profileCache.has(idx)) profileCache.set(idx, P.make(GOATS[idx]));
-    return profileCache.get(idx);
+    const key = idx + (state.spicy ? "s" : "");
+    if (!profileCache.has(key)) profileCache.set(key, P.make(GOATS[idx], state.spicy));
+    return profileCache.get(key);
   };
+  const spicy = (dirty, clean) => (state.spicy ? dirty : clean);
 
   // ---------- state ----------
   function freshState() {
-    return { seed: (Math.random() * 2 ** 31) | 0, pos: 0, liked: 0, noped: 0, supers: 0, matches: [] };
+    return { seed: (Math.random() * 2 ** 31) | 0, pos: 0, liked: 0, noped: 0, supers: 0, matches: [], spicy: true };
   }
   let state;
   try { state = JSON.parse(localStorage.getItem(STORE_KEY)) || freshState(); } catch { state = freshState(); }
@@ -32,6 +34,7 @@
     for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
     return o;
   }
+  if (state.spicy === undefined) state.spicy = true;
   let order = shuffledOrder(state.seed);
   const history = []; // this session only: { pos, action, matched }
 
@@ -44,9 +47,9 @@
       <div class="shade"></div>
       <a class="credit" href="${esc(obsUrl(g))}" target="_blank" rel="noopener">📷 ${esc(g.a)}</a>
       <span class="species-tag">${esc(p.species)}</span>
-      <div class="stamp like">Baa-yes</div>
-      <div class="stamp nope">Nay</div>
-      <div class="stamp super">Super Bleat</div>
+      <div class="stamp like">${spicy("Hell yes", "Baa-yes")}</div>
+      <div class="stamp nope">${spicy("Hell nay", "Nay")}</div>
+      <div class="stamp super">${spicy("DTB 😈", "Super Bleat")}</div>
       <div class="info">
         <h2>${esc(p.name)}<span class="age">${p.age}</span>${p.verified ? '<span class="verified" title="Verified goat">✓</span>' : ""}</h2>
         <div class="meta">
@@ -199,7 +202,9 @@
     save();
     updateBadge();
     fillDeck();
-    toast(pick(["Second chances are for goats too. 🐐", "Un-swiped! The goat pretends it didn't notice.", "Rewound. The goat is judging you a little."]));
+    toast(pick(spicy(
+      ["Crawling back already? Classic. 🐐", "Un-swiped. The goat says 'I knew you'd be back, baby.'", "Regret-swipe detected. The goat peed on its face in celebration."],
+      ["Second chances are for goats too. 🐐", "Un-swiped! The goat pretends it didn't notice.", "Rewound. The goat is judging you a little."])));
   }
 
   // ---------- profile sheet ----------
@@ -226,7 +231,7 @@
             <dt>Height</dt><dd>${esc(p.height)}</dd>
             <dt>Zodiac</dt><dd>${esc(p.zodiac)}</dd>
             <dt>Looking for</dt><dd>${esc(p.looking)}</dd>
-            <dt>Diet</dt><dd>${p.wild ? "Lichen, rocks, the occasional hiker's sandwich" : "Yes"}</dd>
+            <dt>Diet</dt><dd>${p.wild ? "Lichen, rocks, the occasional hiker's sandwich" : spicy("Literally everything. Your shorts included.", "Yes")}</dd>
           </dl>
         </section>
         <section><h3>Flags</h3>
@@ -257,9 +262,11 @@
     matchIdx = idx;
     const g = GOATS[idx], p = profile(idx);
     $("matchPic").src = img(g, "medium");
+    const first = p.name.split(" ")[0];
     $("matchSub").textContent = superBleat
-      ? `Your Super Bleat worked. ${p.name.split(" ")[0]} is flattered and slightly alarmed.`
-      : `You and ${p.name} liked each other. Nature is healing.`;
+      ? spicy(`Your DTB worked. ${first} is already peeing on their face for you.`, `Your Super Bleat worked. ${first} is flattered and slightly alarmed.`)
+      : spicy(`You and ${p.name} are both horny. (Literally. Look at those skulls.)`, `You and ${p.name} liked each other. Nature is healing.`);
+    document.querySelector(".match-title").innerHTML = spicy(pick(["You've Goat<br>Lucky!", "Get Your<br>Goat On!", "It's Rutting<br>Time!"]), "You've Goat<br>a Match!");
     $("matchOpener").textContent = `“${p.opener}”`;
     $("match").hidden = false;
     confetti();
@@ -301,7 +308,7 @@
     $("chatForm").hidden = true;
     const body = $("drawerBody");
     if (!state.matches.length) {
-      body.innerHTML = `<div class="no-matches"><div class="big">🐐❓</div>No matches yet.<br>Swipe right on some goats.<br>Lower your standards. They're goats.</div>`;
+      body.innerHTML = `<div class="no-matches"><div class="big">🐐❓</div>No matches yet.<br>Swipe right on some goats.<br>${spicy("Damn, even the goats are leaving you on read.", "Lower your standards. They're goats.")}</div>`;
       return;
     }
     body.innerHTML = state.matches.map((m) => {
@@ -337,7 +344,7 @@
     const g = GOATS[chatIdx], p = profile(chatIdx);
     $("drawerBody").innerHTML = `
       <div class="chat-head"><img src="${esc(img(g, "medium"))}" alt="${esc(p.name)}" title="View profile" style="cursor:pointer">
-      You matched with ${esc(p.name)}. Be cool. Don't mention cheese.</div>
+      You matched with ${esc(p.name)}. ${spicy("Wrap it up. Nobody needs 14 more kids.", "Be cool. Don't mention cheese.")}</div>
       ${m.msgs.map((x) => `<div class="bubble ${x.from}">${esc(x.text)}</div>`).join("")}
       ${typing ? `<div class="bubble goat typing">${esc(p.name.split(" ")[0])} is chewing on a reply…</div>` : ""}`;
     $("drawerBody").scrollTop = $("drawerBody").scrollHeight;
@@ -354,7 +361,7 @@
     renderChat();
     setTimeout(() => { if (chatIdx === idx) renderChat(true); }, 400);
     setTimeout(() => {
-      m.msgs.push({ from: "goat", text: P.reply() });
+      m.msgs.push({ from: "goat", text: P.reply(state.spicy) });
       if (chatIdx === idx) renderChat(); else { m.unread = true; updateBadge(); }
       save();
     }, 1200 + Math.random() * 1600);
@@ -370,7 +377,13 @@
     $("chatForm").hidden = true;
     const total = state.liked + state.noped + state.supers;
     const rate = total ? Math.round(((state.liked + state.supers) / total) * 100) : 0;
-    const verdict =
+    const verdict = state.spicy ? (
+      total < 5 ? "Swipe more, you prude." :
+      rate > 85 ? "You'd hump anything with horns. Respect. You're basically a billy goat in November." :
+      rate > 60 ? "Easy, but in a classy way. Like a goat that only eats premium garbage." :
+      rate > 35 ? "Selective. You've got standards, and they smell faintly of musk." :
+      rate > 10 ? "Picky as hell. The herd thinks you're a stuck-up little nanny." :
+      "You've rejected almost every goat. They've started a group chat called 'Frigid'.") :
       total < 5 ? "Too early to tell. Swipe more goats, coward." :
       rate > 85 ? "You like basically every goat. Honestly? Valid. Every goat is the GOAT." :
       rate > 60 ? "Generous heart. The goats speak highly of you (they scream your name)." :
@@ -417,10 +430,31 @@
     500: "500 goats. You are now legally a goat enthusiast.",
     1000: "1,000 goats. Seek help. Or a goat. Ideally a goat.",
   };
+  const SPICY_MILESTONES = {
+    10: "10 goats judged. Somewhere, a billy just peed on his face in your honor.",
+    25: "You're out of free swipes! Upgrade to Kidder Gold for $69.99. …Kidding. The goats ate the paywall.",
+    50: "50 goats. Damn. Go touch grass. Or let a goat touch it for you.",
+    100: "100 goats! Your browser history is now a farm.",
+    250: "250 goats. You've seen more goat ass than a veterinarian.",
+    500: "500 goats. Thirsty much? There's a water trough over there.",
+    1000: "1,000 goats. Get a grip. Then get a goat.",
+  };
   function milestone() {
     const total = state.liked + state.noped + state.supers;
-    if (MILESTONES[total]) toast(MILESTONES[total]);
+    const m = (state.spicy ? SPICY_MILESTONES : MILESTONES)[total];
+    if (m) toast(m);
   }
+
+  function applySpicy() {
+    $("spicyBtn").setAttribute("aria-pressed", String(state.spicy));
+    $("spicyBtn").title = state.spicy ? "Barnyard mode ON (crude humor). Tap for clean mode." : "Clean mode. Tap for Barnyard mode (crude humor).";
+  }
+  $("spicyBtn").onclick = () => {
+    state.spicy = !state.spicy;
+    save(); applySpicy();
+    deckEl.innerHTML = ""; fillDeck(); // re-render cards with the other profile flavor
+    toast(state.spicy ? "🌶️ Barnyard mode ON. The goats are feeling frisky." : "😇 Clean mode. The goats put their horns away.");
+  };
 
   // ---------- controls ----------
   $("likeBtn").onclick = () => decide("like");
@@ -463,6 +497,7 @@
     return;
   }
   if (state.pos >= order.length) state.pos = 0;
+  applySpicy();
   fillDeck();
   updateBadge();
 })();
