@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kidder — Find Your Herd</title>
+  <meta name="description" content="The dating app for goats. Swipe right to baa, left to nay.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐐</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn" id="statsBtn" aria-label="Your stats">📊</button>
+    <h1 class="logo"><span class="logo-goat">🐐</span>kidder</h1>
+    <button class="icon-btn" id="matchesBtn" aria-label="Matches">💬<span class="badge" id="matchBadge" hidden>0</span></button>
+  </header>
+
+  <main class="stage">
+    <div class="deck" id="deck" aria-live="polite"></div>
+    <div class="deck flying" id="flying" aria-hidden="true"></div>
+    <div class="empty" id="empty" hidden>
+      <div class="empty-goat">🐐💤</div>
+      <p>You've seen every goat in the pasture. Impressive. Concerning, but impressive.</p>
+      <button class="pill" id="reshuffle">Reshuffle the herd</button>
+    </div>
+  </main>
+
+  <nav class="actions">
+    <button class="act undo" id="undoBtn" title="Undo (Backspace)" aria-label="Undo">↺</button>
+    <button class="act nope" id="nopeBtn" title="Nay (←)" aria-label="Nope">✕</button>
+    <button class="act super" id="superBtn" title="Super Bleat (↑)" aria-label="Super Bleat">★</button>
+    <button class="act like" id="likeBtn" title="Baa-yes (→)" aria-label="Like">♥</button>
+    <button class="act info" id="infoBtn" title="Profile (Space)" aria-label="Profile">i</button>
+  </nav>
+  <p class="hint">Swipe or use ← → ↑ · Space for profile</p>
+
+  <!-- Profile sheet -->
+  <div class="sheet-wrap" id="profileWrap" hidden>
+    <div class="sheet" id="profileSheet" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- Match overlay -->
+  <div class="match" id="match" hidden>
+    <div class="match-inner">
+      <h2 class="match-title">You've Goat<br>a Match!</h2>
+      <p class="match-sub" id="matchSub"></p>
+      <div class="match-pics">
+        <div class="match-pic you">🧑‍🌾</div>
+        <div class="match-heart">💚</div>
+        <img class="match-pic" id="matchPic" alt="">
+      </div>
+      <p class="match-opener" id="matchOpener"></p>
+      <button class="pill primary" id="matchChat">Send a bleat</button>
+      <button class="pill ghost" id="matchClose">Keep swiping</button>
+    </div>
+    <div class="confetti" id="confetti"></div>
+  </div>
+
+  <!-- Matches + chat drawer -->
+  <aside class="drawer" id="drawer" hidden>
+    <div class="drawer-head">
+      <button class="icon-btn" id="drawerBack" aria-label="Back">←</button>
+      <h2 id="drawerTitle">Matches</h2>
+      <button class="icon-btn" id="drawerClose" aria-label="Close">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <form class="chat-form" id="chatForm" hidden>
+      <input id="chatInput" autocomplete="off" placeholder="Say something baa-utiful…" maxlength="200">
+      <button class="pill primary" type="submit">Send</button>
+    </form>
+  </aside>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="data/goats.js"></script>
+  <script src="profiles.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
