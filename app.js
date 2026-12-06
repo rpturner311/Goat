@@ -49,7 +49,7 @@
       <span class="species-tag">${esc(p.species)}</span>
       <div class="stamp like">${spicy("Hell yes", "Baa-yes")}</div>
       <div class="stamp nope">${spicy("Hell nay", "Nay")}</div>
-      <div class="stamp super">${spicy("DTB 😈", "Super Bleat")}</div>
+      <div class="stamp super">${spicy("Hell yeah 🤘", "Super Bleat")}</div>
       <div class="info">
         <h2>${esc(p.name)}<span class="age">${p.age}</span>${p.verified ? '<span class="verified" title="Verified goat">✓</span>' : ""}</h2>
         <div class="meta">
@@ -203,7 +203,7 @@
     updateBadge();
     fillDeck();
     toast(pick(spicy(
-      ["Crawling back already? Classic. 🐐", "Un-swiped. The goat says 'I knew you'd be back, baby.'", "Regret-swipe detected. The goat peed on its face in celebration."],
+      ["Crawling back already? Classic. 🐐", "Un-swiped. The goat says 'yeah, that's what I thought, dumbass.'", "Regret-swipe detected. The goat peed on its face in celebration."],
       ["Second chances are for goats too. 🐐", "Un-swiped! The goat pretends it didn't notice.", "Rewound. The goat is judging you a little."])));
   }
 
@@ -264,9 +264,9 @@
     $("matchPic").src = img(g, "medium");
     const first = p.name.split(" ")[0];
     $("matchSub").textContent = superBleat
-      ? spicy(`Your DTB worked. ${first} is already peeing on their face for you.`, `Your Super Bleat worked. ${first} is flattered and slightly alarmed.`)
-      : spicy(`You and ${p.name} are both horny. (Literally. Look at those skulls.)`, `You and ${p.name} liked each other. Nature is healing.`);
-    document.querySelector(".match-title").innerHTML = spicy(pick(["You've Goat<br>Lucky!", "Get Your<br>Goat On!", "It's Rutting<br>Time!"]), "You've Goat<br>a Match!");
+      ? spicy(`Your Super Bleat worked. ${first} celebrated by peeing on their own face. Classic.`, `Your Super Bleat worked. ${first} is flattered and slightly alarmed.`)
+      : spicy(`${p.name} swiped back. Mostly because you look like you carry snacks.`, `You and ${p.name} liked each other. Nature is healing.`);
+    document.querySelector(".match-title").innerHTML = spicy(pick(["You've Goat<br>Lucky!", "Get Your<br>Goat On!", "Holy Crap,<br>a Match!"]), "You've Goat<br>a Match!");
     $("matchOpener").textContent = `“${p.opener}”`;
     $("match").hidden = false;
     confetti();
@@ -344,7 +344,7 @@
     const g = GOATS[chatIdx], p = profile(chatIdx);
     $("drawerBody").innerHTML = `
       <div class="chat-head"><img src="${esc(img(g, "medium"))}" alt="${esc(p.name)}" title="View profile" style="cursor:pointer">
-      You matched with ${esc(p.name)}. ${spicy("Wrap it up. Nobody needs 14 more kids.", "Be cool. Don't mention cheese.")}</div>
+      You matched with ${esc(p.name)}. ${spicy("Warning: this goat has eaten 3 phones this week. Hold yours tight.", "Be cool. Don't mention cheese.")}</div>
       ${m.msgs.map((x) => `<div class="bubble ${x.from}">${esc(x.text)}</div>`).join("")}
       ${typing ? `<div class="bubble goat typing">${esc(p.name.split(" ")[0])} is chewing on a reply…</div>` : ""}`;
     $("drawerBody").scrollTop = $("drawerBody").scrollHeight;
@@ -379,8 +379,8 @@
     const rate = total ? Math.round(((state.liked + state.supers) / total) * 100) : 0;
     const verdict = state.spicy ? (
       total < 5 ? "Swipe more, you prude." :
-      rate > 85 ? "You'd hump anything with horns. Respect. You're basically a billy goat in November." :
-      rate > 60 ? "Easy, but in a classy way. Like a goat that only eats premium garbage." :
+      rate > 85 ? "You like every damn goat. The herd is calling you 'the snack guy'." :
+      rate > 60 ? "Generous. Like a goat that eats everything, including the garbage." :
       rate > 35 ? "Selective. You've got standards, and they smell faintly of musk." :
       rate > 10 ? "Picky as hell. The herd thinks you're a stuck-up little nanny." :
       "You've rejected almost every goat. They've started a group chat called 'Frigid'.") :
@@ -436,7 +436,7 @@
     50: "50 goats. Damn. Go touch grass. Or let a goat touch it for you.",
     100: "100 goats! Your browser history is now a farm.",
     250: "250 goats. You've seen more goat ass than a veterinarian.",
-    500: "500 goats. Thirsty much? There's a water trough over there.",
+    500: "500 goats. Bro. Go outside. There's grass out there. The goats ate most of it.",
     1000: "1,000 goats. Get a grip. Then get a goat.",
   };
   function milestone() {
