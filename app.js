@@ -44,6 +44,7 @@
     return `
       <div class="loading">🐐</div>
       <img class="photo" alt="${esc(p.name)}, a ${esc(p.species.toLowerCase())}" src="${esc(img(g, "large"))}" draggable="false">
+      <div class="photo-tint"></div>
       <div class="shade"></div>
       <a class="credit" href="${esc(obsUrl(g))}" target="_blank" rel="noopener">📷 ${esc(g.a)}</a>
       <span class="species-tag">${esc(p.species)}</span>
@@ -268,13 +269,14 @@
       : spicy(`${p.name} swiped back. Mostly because you look like you carry snacks.`, `You and ${p.name} liked each other. Nature is healing.`);
     document.querySelector(".match-title").innerHTML = spicy(pick(["You've Goat<br>Lucky!", "Get Your<br>Goat On!", "Holy Crap,<br>a Match!"]), "You've Goat<br>a Match!");
     $("matchOpener").textContent = `“${p.opener}”`;
+    document.querySelector(".match-heart").textContent = state.spicy ? "🍻" : "💚";
     $("match").hidden = false;
     confetti();
   }
   function confetti() {
     const box = $("confetti");
     box.innerHTML = "";
-    const bits = ["🐐", "🌿", "💚", "🧀", "🥫", "🌼", "✨", "🍎"];
+    const bits = state.spicy ? ["🐐", "🏮", "❤️", "🍺", "🎲", "✨", "🌶️", "💩"] : ["🐐", "🌿", "💚", "🧀", "🥫", "🌼", "✨", "🍎"];
     for (let i = 0; i < 40; i++) {
       const s = document.createElement("span");
       s.textContent = pick(bits);
@@ -447,13 +449,15 @@
 
   function applySpicy() {
     $("spicyBtn").setAttribute("aria-pressed", String(state.spicy));
+    document.body.classList.toggle("spicy", state.spicy);
+    document.querySelector('meta[name="theme-color"]').content = state.spicy ? "#14060a" : "#fbf6ec";
     $("spicyBtn").title = state.spicy ? "Barnyard mode ON (crude humor). Tap for clean mode." : "Clean mode. Tap for Barnyard mode (crude humor).";
   }
   $("spicyBtn").onclick = () => {
     state.spicy = !state.spicy;
     save(); applySpicy();
     deckEl.innerHTML = ""; fillDeck(); // re-render cards with the other profile flavor
-    toast(state.spicy ? "🌶️ Barnyard mode ON. The goats are feeling frisky." : "😇 Clean mode. The goats put their horns away.");
+    toast(state.spicy ? "🏮 Barnyard mode ON. The lights are red and the goats are rowdy." : "😇 Clean mode. The goats put their horns away.");
   };
 
   // ---------- controls ----------
